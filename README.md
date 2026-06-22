@@ -55,7 +55,7 @@ By transitioning the raw annotated outputs into an indexed relational database l
 
 ---
 
-## etting Started
+## Getting Started
 
 ### 1. Initialize Project Framework
 Generate the required directory structures locally by invoking the initialization module:
