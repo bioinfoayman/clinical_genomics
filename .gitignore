@@ -1,0 +1,23 @@
+raw_files/
+refs/
+trimmed_files/
+results/
+annovar/
+trimmomatic/
+*:Zone.Identifier
+*.fastq.gz
+*.fa
+*.sam
+*.bam
+*.bai
+*.vcf.gz
+*.tbi
+*.idx
+*.html
+*.zip
+*.avinput
+*.csv
+*.txt
+# Exclude requirements.txt from being ignored
+!config/requirements.txt
+*.txt
