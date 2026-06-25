@@ -18,6 +18,3 @@ trimmomatic/
 *.avinput
 *.csv
 *.txt
-# Exclude requirements.txt from being ignored
-!config/requirements.txt
-*.txt
