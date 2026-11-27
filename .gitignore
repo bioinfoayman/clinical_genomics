@@ -1,20 +1,23 @@
+# data, references and tools (too large or not redistributable)
 raw_files/
 refs/
 trimmed_files/
-results/
 annovar/
 trimmomatic/
-*:Zone.Identifier
 *.fastq.gz
 *.fa
 *.sam
 *.bam
 *.bai
+*.vcf
 *.vcf.gz
 *.tbi
 *.idx
-*.html
-*.zip
 *.avinput
-*.csv
-*.txt
+__pycache__/
+*:Zone.Identifier
+
+# keep large intermediate results out of Git, but allow small result tables
+results/*
+!results/final_candidates.tsv
+!results/qc_summary.tsv

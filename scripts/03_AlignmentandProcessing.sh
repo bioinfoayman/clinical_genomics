@@ -1,28 +1,31 @@
 #!/bin/bash
-# Reference genome download
-echo "=== Downloading & Extracting hg38 Reference Genome ==="
-wget -c -O refs/hg38.fa.gz "REFERENCE_URL"
-gunzip refs/hg38.fa.gz
+# Alignment, sorting and duplicate marking.
+# Note: the BAM used for the reported results carries the read-group label LB:WGS_Lib1
+# (a cosmetic labelling error; this exome was generated with a WXS library).
+set -euo pipefail
 
-# Reference Preparation
-echo "=== Indexing Reference Genome via BWA & Samtools ==="
-bwa index refs/hg38.fa
-samtools faidx refs/hg38.fa
-gatk CreateSequenceDictionary -R refs/hg38.fa
+REF=refs/hg38/hg38.fa
+mkdir -p refs/hg38 results
 
-# BWA-MEM Alignment with Read Group parameters required by GATK
-echo "=== Executing Sequence Alignment ==="
-bwa mem -t 6 \
-  -R '@RG\tID:SRR38481741\tSM:Patient1\tPL:ILLUMINA\tLB:WXS_Lib1' \
-  refs/hg38.fa \
-  trimmed_files/patient_1.paired.fastq.gz \
-  trimmed_files/patient_2.paired.fastq.gz \
-  > results/patient_mapped.sam
+if [ ! -f "$REF" ]; then
+  echo "=== Downloading hg38 reference ==="
+  wget -c -O refs/hg38/hg38.fa.gz "${REF_URL:?set REF_URL to the reference source and record it in the README}"
+  gunzip refs/hg38/hg38.fa.gz
+fi
 
-# SAM to Sorted BAM conversion using multi-threading streams
-echo "=== Sorting and Indexing BAM File ==="
+echo "=== Indexing reference ==="
+[ -f "$REF.bwt" ] || bwa index "$REF"
+[ -f "$REF.fai" ] || samtools faidx "$REF"
+[ -f "refs/hg38/hg38.dict" ] || gatk CreateSequenceDictionary -R "$REF"
+
+echo "=== BWA-MEM alignment ==="
+bwa mem -t 6 -R '@RG\tID:SRR38481741\tSM:Patient1\tPL:ILLUMINA\tLB:WXS_Lib1' "$REF" trimmed_files/patient_1.paired.fastq.gz trimmed_files/patient_2.paired.fastq.gz > results/patient_mapped.sam
+
+echo "=== Sorting and indexing ==="
 samtools view -@ 2 -u results/patient_mapped.sam | samtools sort -@ 4 -o results/patient_sorted.bam -
 samtools index results/patient_sorted.bam
-
-# Clean up bulky raw SAM file to safeguard drive space
 rm results/patient_mapped.sam
+
+echo "=== Marking duplicates ==="
+gatk MarkDuplicates -I results/patient_sorted.bam -O results/patient_dedup.bam -M results/patient_dup_metrics.txt --CREATE_INDEX true
+samtools flagstat results/patient_dedup.bam > results/patient_flagstat.txt

@@ -1,0 +1,18 @@
+# Equivalent conda environment for the tool versions used in this analysis.
+# (The original run used system-installed binaries at these versions.)
+# Not included: ANNOVAR (licence, install separately) and MySQL server.
+name: wes
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bwa=0.7.17
+  - samtools=1.19.2
+  - bcftools=1.19
+  - gatk4=4.6.2.0
+  - bedtools=2.31.1
+  - mosdepth=0.3.6
+  - fastqc=0.12.1
+  - trimmomatic=0.39
+  - python>=3.10
+  - pandas

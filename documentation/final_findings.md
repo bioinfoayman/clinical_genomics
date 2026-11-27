@@ -1,59 +1,47 @@
-# Downstream Clinical Filtration Results
+# Findings: NPC patient exome (SRR38481741)
 
-Using an indexed MySQL relational database setup, 462,000 raw annotated variants were filtered down to 4 high-confidence pathogenic candidates in under 0.4 seconds.
+All results come from `sql/funnel.sql` on the table `exome_variants` (65,427 variants called in coding targets). Thresholds: DP >= 10, GQ >= 20, heterozygous allele balance 0.25-0.75, gnomAD popmax AF < 0.01 (< 0.001 for the compound-heterozygote screen), ClinVar release 2026-08-29. Full candidate table: `results/final_candidates.tsv`.
 
-## High-Confidence Actionable Variants
-+--------------+-------+-----------+------------------------+-------------+------------------------------+
-| Gene.refGene | Chr   | Start     | ExonicFunc.refGene     | AF          | CLNSIG                       |
-+--------------+-------+-----------+------------------------+-------------+------------------------------+
-| DBT          | chr1  | 100214855 | nonsynonymous SNV      | 0.000500000 | Pathogenic/Likely_pathogenic |
-| SMPD1        | chr11 |   6394537 | nonframeshift deletion | 0.000200000 | Pathogenic                   |
-| HEXA         | chr15 |  72355562 | stopgain               | 0.000023870 | Pathogenic                   |
-| RSPH1        | chr21 |  42493049 | stopgain               | 0.000300000 | Pathogenic                   |
-+--------------+-------+-----------+------------------------+-------------+------------------------------+
-## Variant Insights
-* **HEXA & RSPH1**: Stopgain mutations causing premature truncation of translation. Highly rare, Tier-1 clinical red flags.
-* **DBT**: Rare missense mutation changing a critical amino acid residue.
-* **SMPD1**: Rare nonframeshift deletion.
----
+## 1. NPC1 compound-heterozygote candidate
 
-## Comprehensive Clinical Breakdown & Phenotype Mapping
+The study describes the sample as an NPC patient, and NPC is a recessive disease caused mainly by NPC1 variants.
 
-### 1. HEXA (chr15:72355562) — Stopgain
-* **Associated Disorder:** Tay-Sachs Disease (MIM #272800)
-* **Pathology:** Severe deficiency of the lysosomal hexosaminidase A alpha subunit, causing a toxic, progressive intra-neuronal accumulation of GM2 gangliosides across the central nervous system.
-* **Core Symptoms:**
-  * *Infantile Neurodegeneration:* Rapid psychomotor regression/deterioration, loss of milestone motor functions (crawling, rolling over, sitting up), and generalized hypotonia progressing to paralysis.
-  * *Acoustic Hypersensitivity:* Involuntary, repetitive, and highly exaggerated acoustic startle response to sudden noises.
-  * *Ophthalmologic Finding:* Definitive **cherry-red spot in the macula** of the retina caused by prominent lipid accumulation in the ganglion cells surrounding the fovea, leading to progressive blindness.
-  * *Advanced Stage:* Refractory tonic-clonic seizures, macrocephaly, and decerebrate rigidity.
-* **Database Reference:** [OMIM *606869](https://www.omim.org/entry/606869)
+| Variant | Position | Consequence | gnomAD popmax | Depth | Allele balance | ClinVar |
+|---|---|---|---|---|---|---|
+| NM_000271:c.G2974T p.G992W (exon 20) | chr18:23538609 | missense | 6.5e-5 | 182 | 0.50 | conflicting classifications |
+| NM_000271:c.G1351A p.E451K (exon 9) | chr18:23554960 | missense | 3.0e-4 | 106 | 0.48 | conflicting classifications |
 
-### 2. DBT (chr1:100214855) — Nonsynonymous SNV
-* **Associated Disorder:** Maple Syrup Urine Disease (MSUD), Type II (MIM #248610)
-* **Pathology:** Deficiency in the dihydrolipoamide branched-chain transacylase (E2) component of the multi-enzyme BCKDH complex, blocking the essential catabolic pathway of branched-chain amino acids (leucine, isoleucine, valine).
-* **Core Symptoms:**
-  * *Pathognomonic Biomarker:* Characteristically **sweet, maple syrup or burnt-sugar odor** in cerumen (earwax) and physiological fluids (urine) within days of birth.
-  * *Acute Encephalopathy:* Severe neonatal feeding problems, anorexia, vomiting, and extreme lethargy/somnolence.
-  * *Stereotyped Motor Reflexes:* Distinct, alternating patterns of hypertonia/hypotonia, severe muscular arching (opisthotonus), and involuntary "fencing" or "bicycling" limb movements.
-  * *Milder/Intermittent Manifestations:* Global developmental delay, progressive cerebellar ataxia, and stress-induced metabolic decompensation (ketoacidosis/hallucinations triggered by febrile illness).
-* **Database Reference:** [OMIM *248610](https://www.omim.org/entry/248610)
+Both are heterozygous, rare and well covered, with mapping quality 58-60 on nearly all reads. Among genes with two or more rare heterozygous non-benign variants (ARID4A, ETFB, NPC1, RUNX1), NPC1 is the only one matching the reported disease. The ranking rests on gene-phenotype match, not on genotype alone.
 
-### 3. SMPD1 (chr11:6394537) — Nonframeshift Deletion
-* **Associated Disorder:** Niemann-Pick Disease, Type A / B (MIM #257200 / #257220)
-* **Pathology:** Deficient lysosomal acid sphingomyelinase (ASM) activity, disrupting cell membrane sphingomyelin recycling and causing extensive lipid storage within monocyte-macrophage lineages.
-* **Core Symptoms:**
-  * *Visceral Involvement:* Severe, progressive **hepatosplenomegaly** (pronounced enlargement of both liver and spleen) manifesting as abdominal distension.
-  * *Neurological Decline (Type A):* Rapid infantile neurodegenerative loss of motor skills, failure to thrive, persistent hypotonia, and a retinal cherry-red spot.
-  * *Pulmonary Pathology (Type B):* Chronic interstitial lung disease, progressive respiratory insufficiency, and a high frequency of recurrent pulmonary infections due to lipid-laden "foam cells" infiltrating alveolar spaces.
-* **Database Reference:** [OMIM *607608](https://www.omim.org/entry/607608)
+What is not established:
+- Phase: whether the two variants are on opposite chromosomes (required for recessive disease). They are about 16 kb apart, too far for read-backed phasing, and there are no parental samples.
+- Pathogenicity: ClinVar lists both as conflicting. The submissions and literature need manual review.
+- The clinical record of this individual is not public, so the phenotype match relies on the study description.
 
-### 4. RSPH1 (chr21:42493049) — Stopgain
-* **Associated Disorder:** Primary Ciliary Dyskinesia 24 (CILD24; MIM #615442)
-* **Pathology:** Premature translation termination of radial spoke head component 1, leading to structural defects in the axonemal radial spokes that paralyze or severely dysregulate the beating of motile cilia.
-* **Core Symptoms:**
-  * *Mucociliary Clearance Deficit:* Neonatal respiratory distress syndrome at birth, chronic productive cough, persistent nasal congestion, and severe, recurrent upper/lower respiratory tract infections.
-  * *Secondary Respiratory Sequelae:* Progressive bronchiectasis (permanent airway widening and mucosal scarring) and severe chronic sinusitis/otitis media.
-  * *Atypical Phenotypic Feature:* Distinctively lower incidence of *situs inversus* (visceral organ reversal) relative to standard outer/inner dynein arm mutations, due to preserved embryonic nodal ciliary symmetry.
-  * *Reproductive System:* Reduced flagellar motility resulting in asthenozoospermia and male infertility.
-* **Database Reference:** [OMIM *609314](https://www.omim.org/entry/609314)
+## 2. Low-priority NPC2 variant
+
+NPC2 NM_001363688:c.G442A p.V148I (chr14:74480701): heterozygous, depth 166, conflicting ClinVar, popmax 0.64%. Conservative substitution and a frequency high for a rare-disease allele.
+
+## 3. Incidental carrier findings
+
+All heterozygous with depth 150-265 and allele balance 0.43-0.47. These genes cause recessive conditions, so each is a carrier finding, not a disease diagnosis, and none relates to NPC.
+
+| Gene | Variant | gnomAD popmax | ClinVar |
+|---|---|---|---|
+| DBT | p.R301C | 1.0e-3 | Pathogenic/Likely pathogenic |
+| HEXA | p.R137X (stop-gain) | 4.4e-5 | Pathogenic |
+| RSPH1 | p.E29X (stop-gain) | 6.0e-4 | Pathogenic |
+| SMPD1 | p.R566del | 5.0e-4 | Pathogenic |
+
+## 4. Variant excluded by quality filter
+
+SLC9B1 frameshift deletion (chr4:102901326): labelled Pathogenic in ClinVar but allele balance 0.13 (expected about 0.5) and popmax 0.99%, so excluded as probable artefact.
+
+## 5. Next steps
+
+1. Review the ClinVar submissions and literature for NPC1 p.G992W and p.E451K.
+2. Inspect both sites in IGV (read support, strand balance, local mapping).
+3. Check the study's BioProject page (PRJNA1464104) for reported variants.
+4. Benchmark the pipeline on GIAB HG002 exome data to report precision and recall.
+
+This is a research analysis and not a clinical report.

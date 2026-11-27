@@ -1,0 +1,8 @@
+gene	chr	start_pos	ref	alt	exonic_func	aachange	af_popmax	clnsig	clnrevstat	gt	dp	gq	ab
+DBT	chr1	100214855	G	A	nonsynonymous SNV	DBT:NM_001918:exon7:c.C901T:p.R301C	0.001	Pathogenic/Likely_pathogenic	criteria_provided,_multiple_submitters,_no_conflicts	0/1	150	99	0.47
+HEXA	chr15	72355562	G	A	stopgain	HEXA:NM_000520:exon3:c.C409T:p.R137X,HEXA:NM_001318825:exon3:c.C442T:p.R148X	0.00004398	Pathogenic	criteria_provided,_multiple_submitters,_no_conflicts	0/1	153	99	0.43
+NPC1	chr18	23538609	C	A	nonsynonymous SNV	NPC1:NM_000271:exon20:c.G2974T:p.G992W	0.00006533	Conflicting_classifications_of_pathogenicity	criteria_provided,_conflicting_classifications	0/1	182	99	0.5
+NPC1	chr18	23554960	C	T	nonsynonymous SNV	NPC1:NM_000271:exon9:c.G1351A:p.E451K	0.0003	Conflicting_classifications_of_pathogenicity	criteria_provided,_conflicting_classifications	0/1	106	99	0.48
+NPC2;NPC2	chr14	74480701	C	T	nonsynonymous SNV	NPC2:NM_001363688:exon4:c.G442A:p.V148I	0.0064	Conflicting_classifications_of_pathogenicity	criteria_provided,_conflicting_classifications	0/1	166	99	0.48
+RSPH1	chr21	42493049	C	A	stopgain	RSPH1:NM_080860:exon2:c.G85T:p.E29X	0.0006	Pathogenic	criteria_provided,_multiple_submitters,_no_conflicts	0/1	168	99	0.45
+SMPD1	chr11	6394537	GCC	-	nonframeshift deletion	SMPD1:NM_001365135:exon5:c.1694_1696del:p.R566del,SMPD1:NM_000543:exon6:c.1826_1828del:p.R610del,SMPD1:NM_001007593:exon6:c.1823_1825del:p.R609del,SMPD1:NM_001318088:exon6:c.905_907del:p.R303del	0.0005	Pathogenic	criteria_provided,_multiple_submitters,_no_conflicts	0/1	265	99	0.46
